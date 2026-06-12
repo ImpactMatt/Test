@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Marketplace — New Markets Tax Credit Advisory</title>
+<meta name="description" content="Impact Marketplace guides community projects through the entire New Markets Tax Credit process — engagement, deal structuring, sourcing and securing allocation, and closing.">
+<style>
+  /* ─────────────────────────────────────────────────────────
+     IMPACT MARKETPLACE — MAIN LANDING PAGE (MOCKUP)
+     Brand: navy #1F2334 · red #EE4E54 · slate #505D75 · gray #BFBFBF
+     Self-contained: no build step, no external dependencies.
+     NOTE: stat counter values are PLACEHOLDERS — edit the
+     data-target attributes in the hero before launch.
+     ───────────────────────────────────────────────────────── */
+  :root{
+    --navy:#1F2334; --ink:#14171F; --panel:#262B3C; --panel2:#2E3447;
+    --red:#EE4E54; --slate:#505D75; --slate-l:#7B89A6; --gray:#BFBFBF;
+    --white:#FFFFFF; --paper:#F7F8FB; --good:#3FBF8A;
+    --line:#3A4158; --line2:#2C3245; --line-l:#E2E5EC;
+    --font:'Greycliff CF', Arial, Helvetica, sans-serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;padding:0;background:var(--navy);font-family:var(--font);color:var(--white);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
+  img{max-width:100%}
+  button{font-family:var(--font);cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+  .sec-h2{font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.12;letter-spacing:-.01em;margin:0 0 14px}
+  .sec-sub{font-size:16px;color:var(--gray);max-width:640px;margin:0 0 40px;line-height:1.65}
+  .light .sec-sub{color:var(--slate)}
+  .btn{display:inline-block;border:none;border-radius:9px;padding:14px 26px;font-size:14px;font-weight:800;
+    letter-spacing:.03em;text-decoration:none;transition:filter .15s, transform .15s}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line);padding:13px 25px}
+  .light .btn-ghost{color:var(--navy);border-color:#C9CEDA}
+
+  /* ── nav ── */
+  #nav{position:sticky;top:0;z-index:50;background:#14171FE8;backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line2)}
+  #nav .wrap{display:flex;align-items:center;gap:30px;height:68px}
+  .brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;text-decoration:none}
+  .brand b{font-size:18px;font-weight:900;letter-spacing:.02em}
+  .brand span{font-size:18px;font-weight:300;letter-spacing:.06em;color:var(--gray)}
+  .brand i{width:7px;height:7px;border-radius:50%;background:var(--red);align-self:center}
+  #nav nav{display:flex;gap:26px;margin-left:auto}
+  #nav nav a{font-size:13px;font-weight:700;color:var(--gray);text-decoration:none;transition:color .15s}
+  #nav nav a:hover{color:var(--white)}
+  #nav .btn{padding:10px 18px;font-size:13px;margin-left:6px}
+  @media (max-width:880px){#nav nav{display:none}}
+
+  /* ── hero ── */
+  #hero{position:relative;overflow:hidden;padding:96px 0 80px;
+    background:radial-gradient(1100px 600px at 75% -10%, #2E3447 0%, var(--navy) 55%)}
+  #hero::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(#2E3447 1.1px, transparent 1.1px);
+    background-size:26px 26px;opacity:.5;pointer-events:none}
+  #hero .wrap{position:relative;z-index:1}
+  #hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:900;line-height:1.06;letter-spacing:-.015em;
+    margin:0 0 20px;max-width:760px}
+  #hero h1 em{font-style:normal;color:var(--red)}
+  #hero .lede{font-size:18px;color:var(--gray);max-width:620px;line-height:1.7;margin:0 0 34px}
+  #hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px}
+
+  #stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);
+    border:1px solid var(--line2);border-radius:14px;overflow:hidden;max-width:920px}
+  #stats>div{background:#14171FCC;padding:22px 24px}
+  #stats .v{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums}
+  #stats .v .suf{color:var(--red)}
+  #stats .l{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-l);margin-top:4px}
+  @media (max-width:760px){#stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ── trust bar ── */
+  #trust{background:var(--ink);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:26px 0}
+  #trust .wrap{display:flex;align-items:center;gap:14px 38px;flex-wrap:wrap;justify-content:center}
+  #trust .t{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-l);width:100%;text-align:center;margin-bottom:4px}
+  #trust .logo{font-size:14.5px;font-weight:800;letter-spacing:.04em;color:#8A93A8;white-space:nowrap}
+
+  /* ── process ── */
+  #process{background:var(--paper);color:var(--navy);padding:96px 0}
+  #steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;background:#fff;border:1px solid var(--line-l);border-radius:14px;
+    padding:26px 22px 24px;box-shadow:0 10px 28px -18px #1F233426}
+  .step::before{counter-increment:step;content:"0" counter(step);
+    font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--red)}
+  .step::after{content:"";position:absolute;top:38px;right:-22px;width:22px;height:2px;background:#D5DAE4}
+  .step:last-child::after{display:none}
+  .step h3{font-size:17px;font-weight:900;margin:10px 0 8px;line-height:1.25}
+  .step p{font-size:13.5px;color:var(--slate);line-height:1.65;margin:0}
+  @media (max-width:920px){#steps{grid-template-columns:repeat(2,1fr)}.step::after{display:none}}
+  @media (max-width:560px){#steps{grid-template-columns:1fr}}
+
+  /* ── audiences ── */
+  #audiences{padding:96px 0;background:var(--navy)}
+  #aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .aud{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 26px;
+    display:flex;flex-direction:column;transition:border-color .2s, transform .2s}
+  .aud:hover{border-color:var(--red);transform:translateY(-3px)}
+  .aud .tag{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  .aud h3{font-size:21px;font-weight:900;margin:0 0 10px;line-height:1.2}
+  .aud p{font-size:14px;color:var(--gray);line-height:1.7;margin:0 0 18px}
+  .aud ul{list-style:none;margin:0 0 24px;padding:0}
+  .aud li{font-size:13px;font-weight:600;color:var(--gray);padding:5px 0;display:flex;gap:10px}
+  .aud li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px}
+  .aud .link{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--white);text-decoration:none}
+  .aud .link span{color:var(--red);transition:margin-left .15s}
+  .aud .link:hover span{margin-left:4px}
+  @media (max-width:920px){#aud-grid{grid-template-columns:1fr}}
+
+  /* ── testimonials ── */
+  #testimonials{background:var(--paper);color:var(--navy);padding:96px 0}
+  #t-tabs{display:inline-flex;background:#fff;border:1px solid var(--line-l);border-radius:10px;
+    padding:4px;gap:4px;margin-bottom:36px}
+  #t-tabs button{border:none;background:transparent;border-radius:7px;padding:9px 18px;
+    font-size:13px;font-weight:800;color:var(--slate);transition:background .15s,color .15s}
+  #t-tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+
+  #t-stage{position:relative;background:#fff;border:1px solid var(--line-l);border-radius:18px;
+    padding:54px 56px 46px;box-shadow:0 18px 44px -28px #1F233440;min-height:300px}
+  #t-stage::before{content:"\201C";position:absolute;top:8px;left:34px;font-size:120px;font-weight:900;
+    color:var(--red);opacity:.16;line-height:1;pointer-events:none}
+  .t-slide{display:none}
+  .t-slide.active{display:block;animation:tfade .5s ease}
+  @keyframes tfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .t-quote{font-size:clamp(16px,1.9vw,20px);font-weight:600;line-height:1.7;color:var(--navy);margin:0 0 26px}
+  .t-who{display:flex;align-items:center;gap:14px}
+  .t-ava{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+    align-items:center;justify-content:center;font-size:15px;font-weight:900;flex-shrink:0}
+  .t-name{font-size:14.5px;font-weight:900}
+  .t-role{font-size:12.5px;color:var(--slate);font-weight:600}
+  .t-org{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+
+  #t-controls{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+  .t-arrow{width:40px;height:40px;border-radius:50%;border:1px solid #C9CEDA;background:#fff;
+    color:var(--navy);font-size:16px;font-weight:900;transition:background .15s,color .15s}
+  .t-arrow:hover{background:var(--navy);color:#fff}
+  #t-dots{display:flex;gap:8px}
+  #t-dots button{width:26px;height:4px;border-radius:3px;border:none;background:#D5DAE4;padding:0;transition:background .2s}
+  #t-dots button[aria-selected="true"]{background:var(--red)}
+  #t-pause{margin-left:auto;border:none;background:none;font-size:11.5px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  #t-pause:hover{color:var(--navy)}
+  @media (max-width:640px){#t-stage{padding:40px 26px 36px}}
+
+  /* ── studio teaser ── */
+  #studio{background:var(--ink);padding:96px 0;border-top:1px solid var(--line2)}
+  #studio .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  #studio-mock{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 60px -30px #000}
+  #studio-mock .bar{display:flex;align-items:center;gap:8px;background:var(--ink);
+    border-bottom:1px solid var(--line2);padding:10px 14px}
+  #studio-mock .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  #studio-mock .bar i:first-child{background:var(--red)}
+  #studio-mock .canvas{position:relative;height:250px;
+    background-image:radial-gradient(#2E3447 1.1px, transparent 1.1px);background-size:24px 24px}
+  .mk{position:absolute;border-radius:9px;padding:9px 12px;font-size:10px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 20px -10px #00000088}
+  .mk small{display:block;font-size:12px;letter-spacing:0;text-transform:none;font-weight:900;margin-top:2px}
+  .mk.l{background:var(--paper);color:var(--navy)}
+  .mk.d{background:var(--panel2);color:#fff;border:1px solid var(--line)}
+  #studio-mock svg{position:absolute;inset:0;width:100%;height:100%}
+  @media (max-width:920px){#studio .wrap{grid-template-columns:1fr}}
+
+  /* ── final cta ── */
+  #cta{position:relative;overflow:hidden;background:var(--navy);padding:110px 0;text-align:center;
+    border-top:1px solid var(--line2)}
+  #cta::before{content:"";position:absolute;left:50%;top:-140px;transform:translateX(-50%);
+    width:680px;height:340px;background:radial-gradient(closest-side,#EE4E5426,transparent);pointer-events:none}
+  #cta h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.1;margin:0 0 16px}
+  #cta p{font-size:16.5px;color:var(--gray);max-width:560px;margin:0 auto 34px;line-height:1.7}
+
+  /* ── footer ── */
+  footer{background:var(--ink);border-top:1px solid var(--line2);padding:48px 0 40px}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .fine{font-size:12px;color:var(--slate-l)}
+  footer nav{display:flex;gap:22px}
+  footer nav a{font-size:12.5px;font-weight:700;color:var(--gray);text-decoration:none}
+  footer nav a:hover{color:#fff}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .t-slide.active{animation:none}
+    .btn:hover,.aud:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><b>IMPACT</b><span>MARKETPLACE</span><i></i></a>
+    <nav>
+      <a href="#process">How It Works</a>
+      <a href="#audiences">Who We Serve</a>
+      <a href="#testimonials">Results</a>
+      <a href="#studio">Structure Studio</a>
+    </nav>
+    <a class="btn btn-red" href="#cta">Start Your Project</a>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="wrap">
+    <p class="eyebrow">New Markets Tax Credit Advisory</p>
+    <h1>We take community projects from first conversation to <em>closed NMTC deal</em>.</h1>
+    <p class="lede">Impact Marketplace guides your project through the entire New Markets Tax
+      Credit process — engaging early, structuring the deal, sourcing and securing allocation,
+      and driving it all the way to close.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="#cta">Start Your Project →</a>
+      <a class="btn btn-ghost" href="#studio">Try the Free Structure Studio</a>
+    </div>
+    <!-- PLACEHOLDER STATS — set real values via data-target / data-prefix / data-suffix -->
+    <div id="stats" aria-label="Track record">
+      <div><div class="v" data-target="250" data-prefix="$" data-suffix="M+">$0</div><div class="l">Allocation Secured</div></div>
+      <div><div class="v" data-target="40" data-suffix="+">0</div><div class="l">Deals Closed</div></div>
+      <div><div class="v" data-target="3000" data-suffix="+">0</div><div class="l">Jobs Created</div></div>
+      <div><div class="v" data-target="25" data-suffix="+">0</div><div class="l">Communities Served</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <div class="t">Trusted by leading CDEs &amp; investors</div>
+    <span class="logo">REGIONS BANK</span>
+    <span class="logo">TRUIST COMMUNITY CAPITAL</span>
+    <span class="logo">PATHWAY LENDING</span>
+    <span class="logo">HEARTLAND REGIONAL INVESTMENT FUND</span>
+    <span class="logo">CADENCE COMMUNITY CAPITAL</span>
+  </div>
+</section>
+
+<section id="process" class="light">
+  <div class="wrap">
+    <p class="eyebrow">How It Works</p>
+    <h2 class="sec-h2">One team, end to end.</h2>
+    <p class="sec-sub">NMTC deals are complex. Your role in one shouldn't be. We run the entire
+      process so you can stay focused on your project and your community.</p>
+    <div id="steps">
+      <div class="step">
+        <h3>Engage</h3>
+        <p>We start with your project — assessing NMTC eligibility, community outcomes, and the
+          financing gap the credits need to fill.</p>
+      </div>
+      <div class="step">
+        <h3>Put the Deal Together</h3>
+        <p>We structure the capital stack, model the leverage loan and equity flows, and package
+          your project the way CDEs and investors expect to see it.</p>
+      </div>
+      <div class="step">
+        <h3>Source &amp; Secure Allocation</h3>
+        <p>We take your deal to our network of mission-aligned CDEs and investors, and compete
+          for the allocation your project deserves.</p>
+      </div>
+      <div class="step">
+        <h3>Close</h3>
+        <p>We coordinate counsel, the CDE, and the investor through closing — and stay with you
+          through compliance and reporting after the wire hits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audiences">
+  <div class="wrap">
+    <p class="eyebrow">Who We Serve</p>
+    <h2 class="sec-h2">Every seat at the table, covered.</h2>
+    <p class="sec-sub">Sponsors, CDEs, and investors come to the table with different needs.
+      We make sure each one leaves with a deal that works.</p>
+    <div id="aud-grid">
+      <div class="aud">
+        <div class="tag">Project Sponsors</div>
+        <h3>You have the project. We'll get it financed.</h3>
+        <p>Manufacturers, nonprofits, healthcare systems, and community developers building in
+          low-income communities.</p>
+        <ul>
+          <li>Free eligibility &amp; benefit assessment</li>
+          <li>Full deal structuring &amp; modeling</li>
+          <li>Allocation sourced and secured for you</li>
+          <li>Hands-on support through closing</li>
+        </ul>
+        <a class="link" href="#cta">See if your project qualifies <span>→</span></a>
+      </div>
+      <div class="aud">
+        <div class="tag">CDEs</div>
+        <h3>Deployment-ready deals, not raw leads.</h3>
+        <p>Community Development Entities looking to deploy allocation into high-impact,
+          well-prepared projects.</p>
+        <ul>
+          <li>Pipeline of vetted, structured projects</li>
+          <li>Clear community-impact stories</li>
+          <li>Deals packaged to your underwriting standards</li>
+          <li>Faster path from commitment to close</li>
+        </ul>
+        <a class="link" href="#cta">View our pipeline <span>→</span></a>
+      </div>
+      <div class="aud">
+        <div class="tag">Investors</div>
+        <h3>Credit equity with real community returns.</h3>
+        <p>Banks and institutional investors seeking NMTC equity placements with credible
+          sponsors and clean execution.</p>
+        <ul>
+          <li>Diligence-ready opportunities</li>
+          <li>Experienced deal coordination</li>
+          <li>Measurable community outcomes</li>
+          <li>CRA-aligned investment stories</li>
+        </ul>
+        <a class="link" href="#cta">Talk to our team <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="light">
+  <div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2 class="sec-h2">The people who closed with us.</h2>
+    <p class="sec-sub">From the sponsors who built the projects to the CDEs and investors who
+      funded them — here's what it's like to do an NMTC deal with Impact Marketplace.</p>
+
+    <div id="t-tabs" role="tablist" aria-label="Testimonial groups">
+      <button role="tab" aria-selected="true" data-group="sponsors">Project Sponsors</button>
+      <button role="tab" aria-selected="false" data-group="cdes">CDEs &amp; Investors</button>
+    </div>
+
+    <div id="t-stage">
+      <!-- slides injected by script -->
+    </div>
+    <div id="t-controls">
+      <button class="t-arrow" id="t-prev" aria-label="Previous testimonial">←</button>
+      <button class="t-arrow" id="t-next" aria-label="Next testimonial">→</button>
+      <div id="t-dots" role="tablist" aria-label="Testimonials"></div>
+      <button id="t-pause" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Free Tool</p>
+      <h2 class="sec-h2">See your deal before you do your deal.</h2>
+      <p class="sec-sub">The NMTC Structure Studio lets you model QEI, leverage loans, tax credit
+        equity, and QLICI flows in real time — free, in your browser, no signup required.</p>
+      <a class="btn btn-red" href="nmtc-structure-studio-free.html">Launch Structure Studio →</a>
+    </div>
+    <div id="studio-mock" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="canvas">
+        <svg>
+          <path d="M105 62 C 160 62, 160 118, 208 118" fill="none" stroke="#505D75" stroke-width="2"/>
+          <path d="M105 196 C 160 196, 160 140, 208 140" fill="none" stroke="#EE4E54" stroke-width="2"/>
+          <path d="M330 128 C 380 128, 380 128, 420 128" fill="none" stroke="#3FBF8A" stroke-width="2"/>
+        </svg>
+        <div class="mk d" style="top:38px;left:18px">Leverage Lender<small>$7,800,000</small></div>
+        <div class="mk d" style="top:172px;left:18px">NMTC Investor<small>$2,925,000</small></div>
+        <div class="mk l" style="top:100px;left:208px">Investment Fund<small>$10,000,000 QEI</small></div>
+        <div class="mk l" style="top:100px;left:420px">QALICB<small>$9,400,000</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <p class="eyebrow">Get Started</p>
+    <h2>Your project might already qualify.</h2>
+    <p>Most sponsors don't realize their project is NMTC-eligible. A 20-minute conversation is
+      all it takes to find out — and the assessment is free.</p>
+    <a class="btn btn-red" href="mailto:matt@impactmarketplace.com">Schedule a Conversation →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><b>IMPACT</b><span>MARKETPLACE</span><i></i></a>
+    <nav>
+      <a href="#process">How It Works</a>
+      <a href="#audiences">Who We Serve</a>
+      <a href="#testimonials">Results</a>
+      <a href="#studio">Structure Studio</a>
+    </nav>
+    <div class="fine">© 2026 Impact Marketplace. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── hero stat counters ── */
+  var reduced = typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function runCounters(){
+    var els = document.querySelectorAll("#stats .v");
+    els.forEach(function(el){
+      var target = parseInt(el.getAttribute("data-target"),10) || 0;
+      var pre = el.getAttribute("data-prefix") || "";
+      var suf = el.getAttribute("data-suffix") || "";
+      function render(n){ el.innerHTML = pre + fmt(n) + '<span class="suf">' + suf + '</span>'; }
+      if (reduced){ render(target); return; }
+      var dur = 1600, t0 = null;
+      function tick(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0)/dur, 1);
+        render(Math.round(target * (1 - Math.pow(1-p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  var statsEl = document.getElementById("stats");
+  if ("IntersectionObserver" in window){
+    var seen = false;
+    new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if (e.isIntersecting && !seen){ seen = true; runCounters(); obs.disconnect(); }
+      });
+    }, {threshold:.3}).observe(statsEl);
+  } else { runCounters(); }
+
+  /* ── testimonials ── */
+  var DATA = {
+    sponsors: [
+      { org:"McNeilus Steel", name:"Aaron Tarasenko", role:"CFO, McNeilus Steel",
+        quote:"Securing the New Markets Tax Credits through Impact Marketplace has been a gamechanger for our expansion project in Morrison, Tennessee. NMTCs were pivotal in significantly amplifying the project’s impact on the local community. This support enabled us to make substantial investments in technology and infrastructure, while also creating valuable job opportunities and fostering economic growth in the area. We’re deeply appreciative of the role NMTCs played in bringing our vision to life, marking a significant milestone in our commitment to community development and sustainable growth." },
+      { org:"JJK Foundation", name:"Jackie Joyner-Kersee", role:"Founder, Jackie Joyner-Kersee Foundation",
+        quote:"I am thrilled to see the JJK FAN Innovation Center come to life. This project is near and dear to my heart, and it continues to represent my unwavering commitment to empower the youth of East St. Louis, IL to win in life through education and opportunity. This center will be the cornerstone of our efforts to address food access, health, agriculture, and economic disparities, creating a brighter future for our community." },
+      { org:"EAU", name:"John Chen", role:"Owner, EAU",
+        quote:"This isn’t just an expansion, it’s an investment in our people and our future. We’re proud to keep growing right here in South City." },
+      { org:"Standard Meat Company", name:"Ashli Blumenfeld", role:"Co-President, Standard Meat Company",
+        quote:"This project isn’t just about steel and equipment, it’s about people. We’re creating jobs with real pathways, wages that support families, and benefits that build futures." }
+    ],
+    cdes: [
+      { org:"Regions Bank", name:"Wally Conyers", role:"Commercial Banking Relationship Manager, Regions Bank",
+        quote:"This expansion and the new jobs that come with it are the direct result of companies working together to achieve a common goal. Through the New Markets Tax Credit program, McNeilus Steel has a clear pathway for expansion, and the people of Morrison and surrounding communities have a new source of career opportunities right here at home. At Regions Bank, we are proud to build on our experience leveraging the New Markets Tax Credit program to deliver positive results for businesses, their employees, and the customers and communities they serve." },
+      { org:"Pathway Lending", name:"Hank Helton", role:"EVP and Chief Stakeholder Officer, Pathway Lending",
+        quote:"At Pathway Lending, we recognize New Markets Tax Credits as a pivotal tool to drive economic development in rural communities. The McNeilus Steel project represents our latest effort to use this tool to successfully foster growth and job creation. It underscores our dedication to providing catalytic capital to advance local communities, like Morrison, Tennessee." },
+      { org:"Heartland Regional Investment Fund", name:"Jeff Colona", role:"Director of New Markets Tax Credits, Heartland Regional Investment Fund",
+        quote:"Heartland Regional Investment Fund is proud to support the Jackie Joyner-Kersee Foundation in this transformative project. The NMTC Allocation is a testament to our belief in the power of community-driven initiatives to spur economic and educational growth. We look forward to the positive impact the JJK FAN Center will have on East St. Louis and beyond." },
+      { org:"Truist Community Capital", name:"Meg Wentzel", role:"SVP, Truist Community Capital",
+        quote:"This project reflects exactly what Truist stands for: using purpose-led investment to inspire and build better lives and communities. We’re proud to partner with 80 Acres on an effort that brings high-quality jobs and real opportunities to an underinvested community." },
+      { org:"Cadence Community Capital", name:"Will Shurtleff", role:"Cadence Community Capital, LLC",
+        quote:"When a legacy business like Standard Meat steps up to invest this boldly in a historically underserved area, it creates a rising tide. This project will lift up families—not just with jobs, but with dignity, training, and opportunity." }
+    ]
+  };
+
+  var stage = document.getElementById("t-stage");
+  var dots = document.getElementById("t-dots");
+  var tabs = document.querySelectorAll("#t-tabs button");
+  var pauseBtn = document.getElementById("t-pause");
+  var group = "sponsors", idx = 0, timer = null, paused = false;
+  var INTERVAL = 9000;
+
+  function initials(name){
+    return name.split(/\s+/).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase();
+  }
+
+  function renderGroup(){
+    var items = DATA[group];
+    stage.innerHTML = "";
+    dots.innerHTML = "";
+    items.forEach(function(t, i){
+      var s = document.createElement("div");
+      s.className = "t-slide";
+      s.setAttribute("role","tabpanel");
+      s.innerHTML =
+        '<div class="t-org"></div>' +
+        '<p class="t-quote"></p>' +
+        '<div class="t-who"><div class="t-ava"></div>' +
+        '<div><div class="t-name"></div><div class="t-role"></div></div></div>';
+      s.querySelector(".t-org").textContent = t.org;
+      s.querySelector(".t-quote").textContent = "“" + t.quote + "”";
+      s.querySelector(".t-ava").textContent = initials(t.name);
+      s.querySelector(".t-name").textContent = t.name;
+      s.querySelector(".t-role").textContent = t.role;
+      stage.appendChild(s);
+
+      var d = document.createElement("button");
+      d.setAttribute("role","tab");
+      d.setAttribute("aria-label", "Testimonial " + (i+1) + ": " + t.org);
+      d.addEventListener("click", function(){ show(i); restart(); });
+      dots.appendChild(d);
+    });
+    show(0);
+  }
+
+  function show(i){
+    var slides = stage.querySelectorAll(".t-slide");
+    var ds = dots.querySelectorAll("button");
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function(s, j){ s.classList.toggle("active", j === idx); });
+    ds.forEach(function(d, j){ d.setAttribute("aria-selected", j === idx ? "true" : "false"); });
+  }
+
+  function next(){ show(idx + 1); }
+  function restart(){
+    if (timer) clearInterval(timer);
+    if (!paused && !reduced) timer = setInterval(next, INTERVAL);
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      group = tab.getAttribute("data-group");
+      renderGroup();
+      restart();
+    });
+  });
+  document.getElementById("t-prev").addEventListener("click", function(){ show(idx-1); restart(); });
+  document.getElementById("t-next").addEventListener("click", function(){ show(idx+1); restart(); });
+  pauseBtn.addEventListener("click", function(){
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    restart();
+  });
+  stage.addEventListener("mouseenter", function(){ if (timer) clearInterval(timer); });
+  stage.addEventListener("mouseleave", restart);
+
+  renderGroup();
+  restart();
+})();
+</script>
+</body>
+</html>
