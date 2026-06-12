@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMTC Structure Studio — Free | Impact Marketplace</title>
+<meta name="description" content="Free interactive New Markets Tax Credit deal structuring tool by Impact Marketplace. Model QEI, leverage loans, tax credit equity and QLICI flows in real time.">
+<style>
+  /* ─────────────────────────────────────────────────────────
+     IMPACT MARKETPLACE — NMTC STRUCTURE STUDIO (FREE)
+     Brand: navy #1F2334 · red #EE4E54 · slate #505D75 · gray #BFBFBF
+     Self-contained: no build step, no external dependencies.
+     ───────────────────────────────────────────────────────── */
+  :root{
+    --navy:#1F2334; --ink:#14171F; --panel:#262B3C; --panel2:#2E3447;
+    --red:#EE4E54; --slate:#505D75; --slate-l:#7B89A6; --gray:#BFBFBF;
+    --white:#FFFFFF; --paper:#F7F8FB; --good:#3FBF8A; --warn:#F2B33D;
+    --line:#3A4158; --line2:#2C3245;
+    --font:'Greycliff CF', Arial, Helvetica, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{background:var(--navy);font-family:var(--font);color:var(--white);overflow:hidden}
+  ::selection{background:var(--red);color:#fff}
+  input::placeholder{color:#6B7488}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+  button{font-family:var(--font)}
+
+  #app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+
+  /* ── top bar ── */
+  #topbar{display:flex;align-items:center;gap:18px;padding:0 20px;height:62px;
+    background:var(--ink);border-bottom:1px solid var(--line2);flex-shrink:0}
+  .brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+  .brand b{font-size:17px;font-weight:900;letter-spacing:.02em}
+  .brand span{font-size:17px;font-weight:300;letter-spacing:.06em;color:var(--gray)}
+  .brand i{width:7px;height:7px;border-radius:50%;background:var(--red);align-self:center}
+  .bar-div{width:1px;height:26px;background:var(--line2)}
+  .app-name{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+  .free-pill{font-size:9.5px;font-weight:900;letter-spacing:.14em;color:var(--ink);
+    background:var(--warn);border-radius:5px;padding:3px 7px;text-transform:uppercase}
+  .stat{text-align:right;white-space:nowrap}
+  .stat .l{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7B84A0}
+  .stat .v{font-size:15px;font-weight:800}
+  #balance-pill{padding:6px 12px;border-radius:8px;font-size:11.5px;font-weight:800;white-space:nowrap}
+  .cta-btn{background:var(--red);color:#fff;border:none;border-radius:8px;padding:9px 16px;
+    font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer;text-decoration:none;
+    white-space:nowrap;display:inline-block;transition:filter .15s}
+  .cta-btn:hover{filter:brightness(1.1)}
+
+  #main{display:flex;flex:1;min-height:0}
+
+  /* ── sidebar ── */
+  #sidebar{width:330px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line2);
+    overflow-y:auto;padding:18px}
+  .sec-title{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--white);margin:0 0 10px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px}
+  .sec-head:first-child{margin-top:0}
+  .lbl{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:4px}
+  .inp{width:100%;background:var(--ink);color:var(--white);border:1px solid var(--line);
+    border-radius:7px;padding:7px 9px;font-family:var(--font);font-size:13px;font-weight:600;outline:none}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+  .frow{display:flex;gap:8px;margin-bottom:8px}
+  .frow>div{flex:1}
+  .frow>div.sm{flex:.6}
+  .mini-btn{border:none;border-radius:7px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;color:#fff}
+  .x-btn{background:transparent;color:var(--gray);border:1px solid var(--line);border-radius:7px;
+    width:30px;height:30px;cursor:pointer;font-size:14px;flex-shrink:0}
+  .kv{display:grid;grid-template-columns:1fr auto;row-gap:3px;font-size:11.5px;color:var(--gray)}
+  .note{font-size:10.5px;color:#7B84A0;line-height:1.55;margin-bottom:10px}
+  .status-pill{border-radius:8px;padding:8px 10px;font-size:12px;font-weight:800;text-align:center}
+  .fix-btn{margin-top:8px;width:100%;border:none;border-radius:8px;padding:8px 0;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .ghost-btn{width:100%;background:transparent;color:var(--gray);border:1px solid var(--line);
+    border-radius:8px;padding:8px 0;font-size:12px;font-weight:700;cursor:pointer}
+  .lock-card{background:linear-gradient(160deg, #2E3447 0%, #343b52 100%);border:1px solid var(--line);
+    border-radius:10px;padding:14px;margin-top:24px}
+  .lock-card ul{list-style:none;margin:10px 0 12px;padding:0}
+  .lock-card li{font-size:12px;font-weight:600;color:var(--gray);padding:4px 0;display:flex;gap:8px;align-items:center}
+  .lock-card li::before{content:"🔒";font-size:11px}
+  .lock-btn{width:100%;background:var(--panel2);color:#8A93A8;border:1px dashed var(--line);
+    border-radius:7px;padding:6px 0;font-size:11px;font-weight:700;cursor:pointer}
+
+  /* ── canvas ── */
+  #canvas-wrap{flex:1;position:relative;min-width:0}
+  #scroller{position:absolute;inset:0;overflow:auto}
+  #canvas{position:relative;
+    background-image:radial-gradient(#2E3447 1.1px, transparent 1.1px);
+    background-size:26px 26px}
+  #wires{position:absolute;inset:0;pointer-events:none;z-index:1}
+
+  .im-box{position:absolute;border-radius:12px;cursor:grab;user-select:none;touch-action:none;
+    z-index:2;transition:box-shadow .2s;box-shadow:0 10px 24px -12px #00000088}
+  .im-box:active{cursor:grabbing}
+  .im-box.light{background:var(--paper);color:var(--navy);border:1px solid #D8DCE6}
+  .im-box.dark{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
+  .box-head{padding:10px 14px 8px;border-bottom:1px solid #E4E7EF}
+  .im-box.dark .box-head{border-bottom-color:var(--line)}
+  .box-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .box-title{font-size:14.5px;font-weight:800;line-height:1.2;margin-top:2px}
+  .box-body{padding:8px 14px 12px}
+  .brow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2.5px 0}
+  .brow .bl{font-size:11px;font-weight:600;white-space:nowrap}
+  .brow .bv{text-align:right}
+  .hr-l{border-top:1px solid #E4E7EF;margin:4px 0}
+  .hr-d{border-top:1px solid var(--line);margin:4px 0}
+  .im-edit{cursor:text;padding-bottom:1px}
+  .edit-inp{width:110px;font-family:var(--font);text-align:right;background:var(--ink);color:var(--white);
+    border:1px solid var(--red);border-radius:6px;padding:2px 6px;outline:none}
+
+  #legend{position:absolute;left:20px;bottom:18px;z-index:3;display:flex;gap:16px;flex-wrap:wrap;
+    background:#14171FE6;border:1px solid var(--line2);border-radius:10px;padding:9px 14px;
+    font-size:10.5px;font-weight:700;color:var(--gray)}
+  #legend span{display:flex;align-items:center;gap:6px}
+
+  #cta-float{position:absolute;right:18px;bottom:18px;z-index:4;max-width:300px;
+    background:#14171FF2;border:1px solid var(--red);border-radius:12px;padding:14px 16px;
+    box-shadow:0 14px 34px -14px #EE4E5466}
+  #cta-float .t{font-size:13px;font-weight:800;line-height:1.4;margin-bottom:4px}
+  #cta-float .s{font-size:11px;color:var(--gray);line-height:1.5;margin-bottom:10px}
+  #cta-float .close{position:absolute;top:6px;right:9px;background:none;border:none;color:#7B84A0;
+    font-size:14px;cursor:pointer;padding:2px}
+
+  @media (max-width:860px){
+    #main{flex-direction:column}
+    #sidebar{width:100%;max-height:42vh;border-right:none;border-bottom:1px solid var(--line2)}
+    #topbar{gap:10px;padding:0 12px}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><b>IMPACT</b><span>MARKETPLACE</span><i></i></div>
+    <div class="bar-div hide-sm"></div>
+    <div class="app-name hide-sm">NMTC Structure Studio</div>
+    <span class="free-pill">Free</span>
+    <div style="flex:1"></div>
+    <div class="stat hide-sm"><div class="l">Total QEI</div><div class="v" id="st-qei">—</div></div>
+    <div class="stat hide-sm"><div class="l">Total to Project</div><div class="v" id="st-proj">—</div></div>
+    <div class="stat"><div class="l">Net NMTC Benefit</div><div class="v" id="st-net">—</div></div>
+    <div id="balance-pill"></div>
+    <a class="cta-btn" id="cta-top" href="#" target="_blank" rel="noopener">Unlock Full Studio →</a>
+  </header>
+  <div id="main">
+    <aside id="sidebar"></aside>
+    <main id="canvas-wrap">
+      <div id="scroller"><div id="canvas"><svg id="wires"></svg><div id="boxes"></div></div></div>
+      <div id="legend"></div>
+      <div id="cta-float">
+        <button class="close" data-action="dismiss-cta" title="Dismiss">×</button>
+        <div class="t">Structuring a real deal?</div>
+        <div class="s">The full Structure Studio adds multi-CDE stacks, saved scenarios, exportable term sheets and side-by-side comparisons — inside the Impact Marketplace.</div>
+        <a class="cta-btn" id="cta-float-btn" href="#" target="_blank" rel="noopener" style="display:block;text-align:center">Get Full Access →</a>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── CONFIGURE YOUR CTA DESTINATION HERE ─────────────────── */
+  var CTA_URL = "https://impactmarketplace.com/signup?utm_source=structure-studio-free&utm_medium=embed&utm_campaign=nmtc-tool";
+  document.getElementById("cta-top").href = CTA_URL;
+  document.getElementById("cta-float-btn").href = CTA_URL;
+
+  var NAVY = "#1F2334", INK = "#14171F", RED = "#EE4E54", SLATE = "#505D75",
+      SLATE_L = "#7B89A6", GRAY = "#BFBFBF", WHITE = "#FFFFFF",
+      GOOD = "#3FBF8A", WARN = "#F2B33D", FONT = "'Greycliff CF', Arial, Helvetica, sans-serif";
+
+  var CREDIT_RATE = 0.39, CREDIT_YEARS = 7;
+  var MAX_SOURCES = 5; /* free-tier cap */
+
+  /* ── helpers ─────────────────────────────────────────────── */
+  function uid() { return Math.random().toString(36).slice(2, 9); }
+
+  function fmt(n) {
+    if (!isFinite(n)) return "—";
+    return (n < 0 ? "-$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US");
+  }
+  function fmtShort(n) {
+    if (!isFinite(n)) return "—";
+    var a = Math.abs(n), sign = n < 0 ? "-$" : "$";
+    if (a >= 1e6) return sign + (a / 1e6).toFixed(a % 1e6 === 0 ? 0 : 2) + "M";
+    if (a >= 1e3) return sign + (a / 1e3).toFixed(0) + "K";
+    return sign + Math.round(a);
+  }
+  function parseMoney(s) {
+    if (typeof s === "number") return s;
+    var str = String(s).trim().toLowerCase();
+    var mult = str.slice(-1) === "m" ? 1e6 : str.slice(-1) === "k" ? 1e3 : 1;
+    var num = parseFloat(str.replace(/[^0-9.\-]/g, ""));
+    return isFinite(num) ? num * mult : 0;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ── state (free tier: exactly one CDE) ──────────────────── */
+  var state = {
+    dealName: "Riverfront Manufacturing Campus",
+    qalicbName: "Riverfront QALICB, LLC",
+    cde: { name: "Gateway Community CDE", qei: 10000000, price: 0.80, upfrontPct: 3.0, amPct: 0.5, reserve: 150000, leverageOverride: null },
+    sources: [
+      { id: "s1", label: "Sponsor Equity", toLeverage: 1500000, toDirect: 0 },
+      { id: "s2", label: "Senior Debt", toLeverage: 3500000, toDirect: 0 },
+      { id: "s3", label: "Grants", toLeverage: 880000, toDirect: 0 },
+      { id: "s4", label: "HTC Equity", toLeverage: 1000000, toDirect: 0 }
+    ],
+    positions: {}
+  };
+
+  /* ── economics ───────────────────────────────────────────── */
+  function calcCde(c) {
+    var qei = c.qei || 0;
+    var credits = qei * CREDIT_RATE;
+    var tcEquity = credits * (c.price || 0);
+    var leverage = c.leverageOverride != null ? c.leverageOverride : qei - tcEquity;
+    var upfrontFee = qei * ((c.upfrontPct || 0) / 100);
+    var amFee7yr = qei * ((c.amPct || 0) / 100) * CREDIT_YEARS;
+    var reserve = c.reserve || 0;
+    var qlici = qei - upfrontFee - reserve;
+    var aNote = Math.min(leverage, qlici);
+    var bNote = qlici - aNote;
+    var fundGap = qei - (leverage + tcEquity);
+    var netBenefit = qlici - leverage;
+    return { qei: qei, credits: credits, tcEquity: tcEquity, leverage: leverage,
+      upfrontFee: upfrontFee, amFee7yr: amFee7yr, reserve: reserve, qlici: qlici,
+      aNote: aNote, bNote: bNote, fundGap: fundGap, netBenefit: netBenefit };
+  }
+
+  function totals() {
+    var k = calcCde(state.cde);
+    var srcLeverage = 0, srcDirect = 0;
+    state.sources.forEach(function (s) { srcLeverage += s.toLeverage || 0; srcDirect += s.toDirect || 0; });
+    return {
+      k: k,
+      qei: k.qei, credits: k.credits, tcEquity: k.tcEquity, leverage: k.leverage,
+      qlici: k.qlici, fees: k.upfrontFee + k.reserve, am: k.amFee7yr, net: k.netBenefit,
+      srcLeverage: srcLeverage, srcDirect: srcDirect, srcTotal: srcLeverage + srcDirect,
+      balance: srcLeverage - k.leverage, toProject: k.qlici + srcDirect
+    };
+  }
+
+  /* ── box geometry ────────────────────────────────────────── */
+  var SIZES = {
+    source: { w: 190, h: 118 },
+    ll: { w: 248, h: 124 },
+    investor: { w: 232, h: 116 },
+    fund: { w: 248, h: 158 },
+    subcde: { w: 256, h: 184 },
+    qalicb: { w: 320, h: 178 }
+  };
+  function sizeFor(id) {
+    if (id.indexOf("src-") === 0) return SIZES.source;
+    if (id === "ll") return SIZES.ll;
+    if (id === "investor") return SIZES.investor;
+    if (id === "fund") return SIZES.fund;
+    if (id === "cde") return SIZES.subcde;
+    return SIZES.qalicb;
+  }
+
+  function defaultLayout(sources) {
+    var pos = {}, srcGap = 210;
+    sources.forEach(function (s, i) {
+      pos["src-" + s.id] = { x: 36 + (i % 4) * srcGap, y: 36 + Math.floor(i / 4) * 142 };
+    });
+    var srcRows = Math.ceil(Math.max(sources.length, 1) / 4);
+    var row1 = 36 + srcRows * 142 + 56;
+
+    var fundGapX = 300;
+    var fundsX0 = Math.max(420, 36 + 4 * srcGap + 40);
+    var centerX = fundsX0 + fundGapX / 2;
+
+    pos["investor"] = { x: fundsX0 + fundGapX - SIZES.investor.w + 20, y: 36 };
+    pos["ll"] = { x: 36 + (Math.min(sources.length, 4) * srcGap - SIZES.ll.w) / 2, y: row1 };
+
+    var row2 = row1 + 210, row3 = row2 + 240, row4 = row3 + 268;
+    pos["fund"] = { x: fundsX0, y: row2 };
+    pos["cde"] = { x: fundsX0 - 4, y: row3 };
+    pos["qalicb"] = { x: centerX - SIZES.qalicb.w / 2, y: row4 };
+    return pos;
+  }
+
+  function syncPositions() {
+    var def = defaultLayout(state.sources), next = {};
+    Object.keys(def).forEach(function (k) { next[k] = state.positions[k] || def[k]; });
+    state.positions = next;
+  }
+  state.positions = defaultLayout(state.sources);
+
+  /* ── edge anchor + path ──────────────────────────────────── */
+  function edgePath(a, b) {
+    var ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+    var bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    var dx = bc.x - ac.x, dy = bc.y - ac.y;
+    var p1, p2, c1, c2, k;
+    if (Math.abs(dy) >= Math.abs(dx) * 0.55) {
+      if (dy > 0) { p1 = { x: ac.x, y: a.y + a.h }; p2 = { x: bc.x, y: b.y }; }
+      else { p1 = { x: ac.x, y: a.y }; p2 = { x: bc.x, y: b.y + b.h }; }
+      k = Math.max(36, Math.abs(p2.y - p1.y) / 2.2);
+      c1 = { x: p1.x, y: p1.y + (dy > 0 ? k : -k) };
+      c2 = { x: p2.x, y: p2.y + (dy > 0 ? -k : k) };
+    } else {
+      if (dx > 0) { p1 = { x: a.x + a.w, y: ac.y }; p2 = { x: b.x, y: bc.y }; }
+      else { p1 = { x: a.x, y: ac.y }; p2 = { x: b.x + b.w, y: bc.y }; }
+      k = Math.max(36, Math.abs(p2.x - p1.x) / 2.2);
+      c1 = { x: p1.x + (dx > 0 ? k : -k), y: p1.y };
+      c2 = { x: p2.x + (dx > 0 ? -k : k), y: p2.y };
+    }
+    var mid = {
+      x: 0.125 * p1.x + 0.375 * c1.x + 0.375 * c2.x + 0.125 * p2.x,
+      y: 0.125 * p1.y + 0.375 * c1.y + 0.375 * c2.y + 0.125 * p2.y
+    };
+    return { d: "M " + p1.x + " " + p1.y + " C " + c1.x + " " + c1.y + ", " + c2.x + " " + c2.y + ", " + p2.x + " " + p2.y, mid: mid };
+  }
+
+  /* ── state mutators ──────────────────────────────────────── */
+  function updCde(patch) { Object.assign(state.cde, patch); renderAll(); }
+  function updSrc(id, patch) {
+    state.sources.forEach(function (s) { if (s.id === id) Object.assign(s, patch); });
+    renderAll();
+  }
+  function addSource() {
+    if (state.sources.length >= MAX_SOURCES) return;
+    state.sources.push({ id: uid(), label: "New Source", toLeverage: 0, toDirect: 0 });
+    syncPositions(); renderAll();
+  }
+  function removeSource(id) {
+    state.sources = state.sources.filter(function (s) { return s.id !== id; });
+    syncPositions(); renderAll();
+  }
+  function redirectExcess() {
+    var t = totals(), excess = t.balance;
+    if (excess <= 0) return;
+    var totLev = state.sources.reduce(function (a, s) { return a + s.toLeverage; }, 0) || 1;
+    var remaining = excess;
+    state.sources.forEach(function (s, i) {
+      var share = i === state.sources.length - 1 ? remaining : Math.round(excess * (s.toLeverage / totLev));
+      var cut = Math.min(s.toLeverage, Math.max(0, share));
+      remaining -= cut;
+      s.toLeverage -= cut; s.toDirect += cut;
+    });
+    renderAll();
+  }
+  function pullBackShortfall() {
+    var t = totals(), need = -t.balance;
+    if (need <= 0 || t.srcDirect <= 0) return;
+    var totDir = state.sources.reduce(function (a, s) { return a + s.toDirect; }, 0) || 1;
+    var cap = Math.min(need, totDir), remaining = cap;
+    state.sources.forEach(function (s, i) {
+      var share = i === state.sources.length - 1 ? remaining : Math.round(cap * (s.toDirect / totDir));
+      var pull = Math.min(s.toDirect, Math.max(0, share));
+      remaining -= pull;
+      s.toDirect -= pull; s.toLeverage += pull;
+    });
+    renderAll();
+  }
+
+  /* ── header stats ────────────────────────────────────────── */
+  function renderHeader(t) {
+    document.getElementById("st-qei").textContent = fmt(t.qei);
+    document.getElementById("st-proj").textContent = fmt(t.toProject);
+    var net = document.getElementById("st-net");
+    net.textContent = fmt(t.net);
+    net.style.color = t.net >= 0 ? GOOD : RED;
+
+    var balOk = Math.abs(t.balance) < 1;
+    var col = balOk ? GOOD : t.balance < 0 ? RED : WARN;
+    var pill = document.getElementById("balance-pill");
+    pill.textContent = balOk ? "LEVERAGE BALANCED" : t.balance < 0 ? "SHORTFALL " + fmtShort(t.balance) : "EXCESS " + fmtShort(t.balance);
+    pill.style.background = col + "1f";
+    pill.style.border = "1px solid " + col;
+    pill.style.color = col;
+  }
+
+  /* ── sidebar ─────────────────────────────────────────────── */
+  function moneyInputHtml(attrs, value) {
+    return '<input class="inp money" ' + attrs + ' value="' + esc(fmt(value)) + '" data-raw="' + (Math.round(value || 0)) + '">';
+  }
+
+  function renderSidebar(t) {
+    var c = state.cde, k = t.k;
+    var balOk = Math.abs(t.balance) < 1;
+    var balColor = balOk ? GOOD : t.balance < 0 ? RED : WARN;
+    var srcCap = state.sources.length >= MAX_SOURCES;
+
+    var html = '' +
+      '<div class="sec-head"><div class="sec-title">Deal</div></div>' +
+      '<div class="lbl">Project name</div>' +
+      '<input class="inp" data-field="dealName" value="' + esc(state.dealName) + '">' +
+      '<div style="height:10px"></div>' +
+      '<div class="lbl">QALICB</div>' +
+      '<input class="inp" data-field="qalicbName" value="' + esc(state.qalicbName) + '">' +
+
+      '<div class="sec-head"><div class="sec-title">CDE Allocation</div>' +
+      '<button class="lock-btn" style="width:auto;padding:5px 11px" data-action="cta" title="Multi-CDE structures are part of the full Structure Studio">🔒 + Add CDE</button></div>' +
+
+      '<div class="card">' +
+        '<div style="margin-bottom:8px"><input class="inp" style="font-weight:800" data-cde="name" value="' + esc(c.name) + '"></div>' +
+        '<div class="frow">' +
+          '<div><div class="lbl">QEI / Allocation</div>' + moneyInputHtml('data-cde-money="qei"', c.qei) + '</div>' +
+          '<div class="sm"><div class="lbl">Credit price</div><input class="inp" type="number" step="0.01" min="0" max="1.2" data-cde-num="price" value="' + c.price + '"></div>' +
+        '</div>' +
+        '<div class="frow">' +
+          '<div><div class="lbl">Upfront fee %</div><input class="inp" type="number" step="0.25" data-cde-num="upfrontPct" value="' + c.upfrontPct + '"></div>' +
+          '<div><div class="lbl">Annual AM fee %</div><input class="inp" type="number" step="0.05" data-cde-num="amPct" value="' + c.amPct + '"></div>' +
+        '</div>' +
+        '<div class="lbl">Expense reserve</div>' + moneyInputHtml('data-cde-money="reserve"', c.reserve) +
+        '<div class="kv" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">' +
+          '<span>Tax credit equity</span><span style="color:' + RED + ';font-weight:800">' + fmt(k.tcEquity) + '</span>' +
+          '<span>Leverage loan' + (c.leverageOverride != null ? ' <em style="color:' + WARN + ';font-style:normal">(manual)</em>' : '') + '</span>' +
+          '<span style="color:#fff;font-weight:700">' + fmt(k.leverage) + '</span>' +
+          '<span>Net QLICI to project</span><span style="color:#fff;font-weight:700">' + fmt(k.qlici) + '</span>' +
+        '</div>' +
+        (c.leverageOverride != null
+          ? '<button data-action="reset-leverage" style="margin-top:8px;width:100%;background:transparent;color:' + WARN + ';border:1px dashed ' + WARN + ';border-radius:7px;padding:5px 0;font-size:11px;font-weight:700;cursor:pointer">Reset leverage to auto (' + fmt(k.qei - k.tcEquity) + ')</button>'
+          : '') +
+      '</div>' +
+      '<div class="note">Need to stack multiple CDE allocations on one deal? The full Structure Studio supports unlimited CDEs with blended pricing. <a href="' + esc(CTA_URL) + '" target="_blank" rel="noopener" style="color:' + RED + ';font-weight:700">Unlock it →</a></div>' +
+
+      '<div class="sec-head"><div class="sec-title">Capital Stack &amp; Routing</div>' +
+      (srcCap
+        ? '<button class="lock-btn" style="width:auto;padding:5px 11px" data-action="cta" title="Unlimited sources in the full version">🔒 Max ' + MAX_SOURCES + '</button>'
+        : '<button class="mini-btn" style="background:' + SLATE + '" data-action="add-source">+ Add Source</button>') +
+      '</div>' +
+      '<div class="note">Split each source between the leverage lender and a direct loan or contribution to the QALICB (e.g. a first-position note outside the NMTC structure).</div>';
+
+    state.sources.forEach(function (s) {
+      html += '<div class="card" style="padding:10px;margin-bottom:8px">' +
+        '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">' +
+          '<input class="inp" style="font-weight:800" data-src-label="' + s.id + '" value="' + esc(s.label) + '">' +
+          '<button class="x-btn" data-action="remove-source" data-id="' + s.id + '" title="Remove source">×</button>' +
+        '</div>' +
+        '<div class="frow" style="margin-bottom:0">' +
+          '<div><div class="lbl" style="color:' + SLATE_L + '">→ Leverage</div>' + moneyInputHtml('data-src-money="toLeverage:' + s.id + '"', s.toLeverage) + '</div>' +
+          '<div><div class="lbl" style="color:' + GOOD + '">→ QALICB Direct</div>' + moneyInputHtml('data-src-money="toDirect:' + s.id + '"', s.toDirect) + '</div>' +
+        '</div>' +
+      '</div>';
+    });
+
+    html += '<div class="kv" style="font-size:12px;font-weight:700;padding:6px 2px 8px">' +
+        '<span>To leverage lender</span><span style="color:#fff">' + fmt(t.srcLeverage) + '</span>' +
+        '<span>Direct to QALICB</span><span style="color:' + GOOD + '">' + fmt(t.srcDirect) + '</span>' +
+        '<span>Leverage required</span><span style="color:#fff">' + fmt(t.leverage) + '</span>' +
+      '</div>' +
+      '<div class="status-pill" style="background:' + balColor + '1a;border:1px solid ' + balColor + ';color:' + balColor + '">' +
+        (balOk ? 'Leverage routing balanced' : t.balance < 0 ? 'Leverage shortfall of ' + fmt(-t.balance) : 'Excess of ' + fmt(t.balance) + ' routed to leverage') +
+      '</div>';
+
+    if (!balOk && t.balance > 0)
+      html += '<button class="fix-btn" style="background:' + GOOD + '" data-action="redirect-excess">Redirect ' + fmt(t.balance) + ' excess → QALICB direct</button>';
+    if (!balOk && t.balance < 0 && t.srcDirect > 0)
+      html += '<button class="fix-btn" style="background:' + WARN + '" data-action="pull-shortfall">Pull ' + fmt(Math.min(-t.balance, t.srcDirect)) + ' from direct → leverage</button>';
+
+    html += '<div class="sec-head"><div class="sec-title">7-Year Deal Summary</div></div>' +
+      '<div class="card kv" style="font-size:12px;row-gap:5px">' +
+        '<span>Total QEI</span><b style="color:#fff">' + fmt(t.qei) + '</b>' +
+        '<span>Tax credits generated</span><b style="color:#fff">' + fmt(t.credits) + '</b>' +
+        '<span>Tax credit equity</span><b style="color:' + RED + '">' + fmt(t.tcEquity) + '</b>' +
+        '<span>Upfront fees + reserves</span><b style="color:#fff">(' + fmt(t.fees) + ')</b>' +
+        '<span>Asset mgmt fees (7 yr)</span><b style="color:#fff">(' + fmt(t.am) + ')</b>' +
+        '<span>Total QLICI delivered</span><b style="color:#fff">' + fmt(t.qlici) + '</b>' +
+        '<span>Direct sources to QALICB</span><b style="color:' + GOOD + '">' + fmt(t.srcDirect) + '</b>' +
+        '<span>Total to project</span><b style="color:#fff">' + fmt(t.toProject) + '</b>' +
+        '<span style="color:#fff;font-weight:800">Net NMTC benefit</span>' +
+        '<b style="color:' + (t.net >= 0 ? GOOD : RED) + '">' + fmt(t.net) + '</b>' +
+      '</div>' +
+
+      '<div class="lock-card">' +
+        '<div class="sec-title" style="margin-bottom:2px">In the Full Studio</div>' +
+        '<ul>' +
+          '<li>Multiple CDE allocations &amp; blended pricing</li>' +
+          '<li>Save &amp; share scenarios</li>' +
+          '<li>Export term sheets &amp; structure PDFs</li>' +
+          '<li>Side-by-side scenario comparison</li>' +
+          '<li>Pipeline Builder &amp; compliance modules</li>' +
+        '</ul>' +
+        '<a class="cta-btn" href="' + esc(CTA_URL) + '" target="_blank" rel="noopener" style="display:block;text-align:center">Unlock Full Studio →</a>' +
+      '</div>' +
+
+      '<button class="ghost-btn" style="margin-top:16px" data-action="reset-layout">Reset diagram layout</button>' +
+      '<div class="note" style="margin-top:14px;line-height:1.6">Drag any box to rearrange the structure. Click underlined amounts on boxes to edit them in place — the wires and totals recompute live.</div>' +
+      '<div class="note" style="margin-top:6px">Built by <a href="https://impactmarketplace.com" target="_blank" rel="noopener" style="color:' + GRAY + ';font-weight:700">Impact Marketplace</a> · Free version, for preliminary modeling only.</div>';
+
+    var sb = document.getElementById("sidebar");
+    sb.innerHTML = html;
+    bindSidebar(sb);
+  }
+
+  function bindSidebar(sb) {
+    sb.querySelectorAll("[data-field]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        state[el.getAttribute("data-field")] = el.value;
+        renderAll();
+      });
+    });
+    sb.querySelectorAll("[data-cde]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        var p = {}; p[el.getAttribute("data-cde")] = el.value; updCde(p);
+      });
+    });
+    sb.querySelectorAll("[data-cde-num]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        var p = {}; p[el.getAttribute("data-cde-num")] = parseFloat(el.value) || 0; updCde(p);
+      });
+    });
+    sb.querySelectorAll("[data-src-label]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        updSrc(el.getAttribute("data-src-label"), { label: el.value });
+      });
+    });
+    sb.querySelectorAll("input.money").forEach(function (el) {
+      el.addEventListener("focus", function () { el.value = el.getAttribute("data-raw") || "0"; el.select(); });
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter") el.blur(); });
+      el.addEventListener("blur", function () {
+        var v = parseMoney(el.value);
+        var cdeKey = el.getAttribute("data-cde-money");
+        var srcKey = el.getAttribute("data-src-money");
+        if (cdeKey) { var p = {}; p[cdeKey] = v; updCde(p); }
+        else if (srcKey) {
+          var parts = srcKey.split(":"), patch = {};
+          patch[parts[0]] = v;
+          updSrc(parts[1], patch);
+        }
+      });
+    });
+  }
+
+  /* ── canvas boxes ────────────────────────────────────────── */
+  function boxShell(id, opts) {
+    var p = state.positions[id]; if (!p) return "";
+    var s = sizeFor(id);
+    var glowCss = opts.glow
+      ? "box-shadow:0 0 0 1.5px " + opts.glow + ",0 14px 34px -14px " + opts.glow + "66,0 10px 24px -12px #00000088;"
+      : "";
+    return '<div class="im-box ' + (opts.dark ? 'dark' : 'light') + '" data-pos-id="' + id + '" ' +
+      'style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + s.w + 'px;min-height:' + s.h + 'px;' + glowCss + '">' +
+      '<div class="box-head">' +
+        '<div class="box-eyebrow" style="color:' + (opts.eyebrowColor || (opts.dark ? GRAY : SLATE)) + '">' + opts.eyebrow + '</div>' +
+        '<div class="box-title">' + esc(opts.title) + '</div>' +
+      '</div>' +
+      '<div class="box-body">' + opts.body + '</div>' +
+    '</div>';
+  }
+  function brow(label, valueHtml, labelColor) {
+    return '<div class="brow"><span class="bl" style="color:' + (labelColor || SLATE) + '">' + label + '</span><span class="bv">' + valueHtml + '</span></div>';
+  }
+  function editSpan(key, value, color, size, title) {
+    color = color || WHITE; size = size || 14;
+    return '<span class="im-edit" data-edit="' + key + '" data-raw="' + Math.round(value || 0) + '" ' +
+      'title="' + esc(title || "") + ' — click to edit" ' +
+      'style="color:' + color + ';font-size:' + size + 'px;font-weight:700;border-bottom:1px dashed ' + color + '55">' +
+      fmt(value) + '</span>';
+  }
+
+  function renderBoxes(t) {
+    var c = state.cde, k = t.k;
+    var balOk = Math.abs(t.balance) < 1;
+    var balColor = balOk ? GOOD : t.balance < 0 ? RED : WARN;
+    var html = "";
+
+    state.sources.forEach(function (s) {
+      html += boxShell("src-" + s.id, {
+        dark: true, eyebrow: "Capital Stack", title: s.label,
+        glow: (s.toDirect || 0) > 0 ? GOOD : null,
+        body:
+          brow("→ Leverage lender", editSpan("src-lev:" + s.id, s.toLeverage, WHITE, 13, s.label + " to leverage"), SLATE_L) +
+          brow("→ QALICB direct", editSpan("src-dir:" + s.id, s.toDirect, GOOD, 13, s.label + " direct to QALICB"), GOOD)
+      });
+    });
+
+    html += boxShell("ll", {
+      eyebrow: "Leverage Lender", eyebrowColor: SLATE_L, title: "Leverage Lender, LLC", glow: SLATE,
+      body:
+        brow("Sources in", '<b style="font-size:13.5px">' + fmt(t.srcLeverage) + '</b>') +
+        brow("Leverage loans out", '<b style="font-size:13.5px">' + fmt(t.leverage) + '</b>') +
+        brow(balOk ? "Balanced" : t.balance < 0 ? "Shortfall" : "Excess",
+          '<b style="font-size:13px;color:' + balColor + '">' + (balOk ? "✓" : fmt(t.balance)) + '</b>', balColor)
+    });
+
+    html += boxShell("investor", {
+      eyebrow: "Tax Credit Investor", eyebrowColor: RED, title: "NMTC Equity Investor", glow: RED,
+      body:
+        brow("Credits purchased", '<b style="font-size:13.5px">' + fmt(t.credits) + '</b>') +
+        brow("Equity contributed", '<b style="font-size:13.5px;color:' + RED + '">' + fmt(t.tcEquity) + '</b>') +
+        brow("Blended price", '<b style="font-size:12.5px">' + (t.credits ? "$" + (t.tcEquity / t.credits).toFixed(3) : "—") + '</b>', "#8A93A8")
+    });
+
+    html += boxShell("fund", {
+      eyebrow: "Investment Fund", title: c.name.split(" ")[0] + " Investment Fund, LLC",
+      body:
+        brow("Leverage loan (A)", editSpan("fund-lev", k.leverage, SLATE, 14, "Leverage loan — sets manual override")) +
+        brow("Tax credit equity", '<b style="font-size:13.5px;color:' + RED + '">' + fmt(k.tcEquity) + '</b>') +
+        '<div class="hr-l"></div>' +
+        brow("QEI to Sub-CDE", editSpan("fund-qei", k.qei, NAVY, 14, "QEI")) +
+        (Math.abs(k.fundGap) >= 1
+          ? '<div style="margin-top:5px;font-size:10.5px;font-weight:800;color:' + WARN + '">⚠ Fund ' + (k.fundGap > 0 ? "short" : "over") + ' ' + fmt(Math.abs(k.fundGap)) + ' vs. QEI</div>'
+          : '')
+    });
+
+    html += boxShell("cde", {
+      eyebrow: "Sub-CDE / Allocatee", eyebrowColor: RED, title: c.name, glow: RED,
+      body:
+        brow("QEI received", '<b style="font-size:13.5px">' + fmt(k.qei) + '</b>') +
+        brow("Upfront fee (" + c.upfrontPct + "%)", '<b style="font-size:12.5px">(' + fmt(k.upfrontFee) + ')</b>', "#8A93A8") +
+        brow("Expense reserve", '<b style="font-size:12.5px">(' + fmt(k.reserve) + ')</b>', "#8A93A8") +
+        '<div class="hr-l"></div>' +
+        brow("QLICI A note", '<b style="font-size:13px">' + fmt(k.aNote) + '</b>') +
+        brow("QLICI B note", '<b style="font-size:13px;color:' + RED + '">' + fmt(k.bNote) + '</b>') +
+        '<div style="margin-top:4px;font-size:10px;color:#8A93A8;font-weight:600">AM fee ' + c.amPct + '%/yr · ' + fmt(k.amFee7yr) + ' over 7 yrs</div>'
+    });
+
+    html += boxShell("qalicb", {
+      dark: true, eyebrow: "QALICB · Project Borrower", title: state.qalicbName, glow: RED,
+      body:
+        brow("Project", '<b style="font-size:12.5px">' + esc(state.dealName) + '</b>', GRAY) +
+        brow("Total QLICI received", '<b style="font-size:13.5px">' + fmt(t.qlici) + '</b>', GRAY) +
+        brow("Direct sources in", '<b style="font-size:13.5px;color:' + GOOD + '">' + fmt(t.srcDirect) + '</b>', GOOD) +
+        '<div class="hr-d"></div>' +
+        brow("Total to project", '<b style="font-size:14.5px">' + fmt(t.toProject) + '</b>', GRAY) +
+        brow("Net NMTC benefit", '<b style="font-size:14px;color:' + (t.net >= 0 ? GOOD : RED) + '">' + fmt(t.net) + '</b>', GRAY)
+    });
+
+    document.getElementById("boxes").innerHTML = html;
+  }
+
+  /* ── wires ───────────────────────────────────────────────── */
+  function rectFor(id) {
+    var p = state.positions[id]; if (!p) return null;
+    var s = sizeFor(id);
+    return { x: p.x, y: p.y, w: s.w, h: s.h };
+  }
+
+  function renderWires(t) {
+    var k = t.k;
+    var edges = [];
+    var qRect = rectFor("qalicb"), llRect = rectFor("ll"), invRect = rectFor("investor"),
+        fRect = rectFor("fund"), scRect = rectFor("cde");
+
+    state.sources.forEach(function (s) {
+      var a = rectFor("src-" + s.id);
+      if (a && llRect && (s.toLeverage || 0) > 0)
+        edges.push({ a: a, b: llRect, color: SLATE_L, dash: "5 5", w: 1.6, t1: s.label, t2: fmtShort(s.toLeverage) });
+      if (a && qRect && (s.toDirect || 0) > 0)
+        edges.push({ a: a, b: qRect, color: GOOD, w: 2, t1: s.label + " · Direct", t2: fmtShort(s.toDirect) });
+    });
+    if (llRect && fRect) edges.push({ a: llRect, b: fRect, color: SLATE_L, w: 2.4, t1: "Leverage Loan", t2: fmtShort(k.leverage) });
+    if (invRect && fRect) edges.push({ a: invRect, b: fRect, color: RED, dash: "6 5", w: 2.2, t1: "Tax Credit Equity", t2: fmtShort(k.tcEquity) });
+    if (fRect && scRect) edges.push({ a: fRect, b: scRect, color: "#E9ECF4", w: 2.4, t1: "QEI", t2: fmtShort(k.qei) });
+    if (scRect && qRect) edges.push({ a: scRect, b: qRect, color: RED, w: 2.8, t1: "QLICI A+B Notes", t2: fmtShort(k.qlici) });
+
+    var canvasW = 1320, canvasH = 1140;
+    Object.keys(state.positions).forEach(function (id) {
+      var p = state.positions[id];
+      canvasW = Math.max(canvasW, p.x + 380);
+      canvasH = Math.max(canvasH, p.y + 340);
+    });
+    var canvas = document.getElementById("canvas");
+    canvas.style.width = canvasW + "px";
+    canvas.style.height = canvasH + "px";
+
+    var svg = '<defs>';
+    [["mr", RED], ["ms", SLATE_L], ["mw", "#E9ECF4"], ["mg", GOOD]].forEach(function (m) {
+      svg += '<marker id="' + m[0] + '" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">' +
+        '<path d="M0,0 L8,4.5 L0,9 Z" fill="' + m[1] + '"/></marker>';
+    });
+    svg += '</defs>';
+
+    edges.forEach(function (e) {
+      var ep = edgePath(e.a, e.b);
+      var marker = e.color === RED ? "mr" : e.color === SLATE_L ? "ms" : e.color === GOOD ? "mg" : "mw";
+      var wLabel = Math.max(e.t1.length, e.t2.length) * 6.4 + 18;
+      svg += '<g>' +
+        '<path d="' + ep.d + '" fill="none" stroke="' + e.color + '" stroke-width="' + e.w + '"' +
+        (e.dash ? ' stroke-dasharray="' + e.dash + '"' : '') +
+        ' marker-end="url(#' + marker + ')" opacity="0.92"/>' +
+        '<g transform="translate(' + (ep.mid.x - wLabel / 2) + ',' + (ep.mid.y - 17) + ')">' +
+          '<rect width="' + wLabel + '" height="34" rx="8" fill="' + INK + '" stroke="' + e.color + '" stroke-width="1" opacity="0.96"/>' +
+          '<text x="' + wLabel / 2 + '" y="14" text-anchor="middle" font-family="' + FONT.replace(/'/g, "&#39;") + '" font-size="8.5" font-weight="800" letter-spacing="0.1em" fill="' + GRAY + '">' + esc(e.t1.toUpperCase()) + '</text>' +
+          '<text x="' + wLabel / 2 + '" y="27" text-anchor="middle" font-family="' + FONT.replace(/'/g, "&#39;") + '" font-size="12" font-weight="800" fill="' + (e.color === SLATE_L ? "#CBD3E4" : e.color) + '">' + esc(e.t2) + '</text>' +
+        '</g>' +
+      '</g>';
+    });
+
+    var wires = document.getElementById("wires");
+    wires.setAttribute("width", canvasW);
+    wires.setAttribute("height", canvasH);
+    wires.innerHTML = svg;
+  }
+
+  /* ── legend ──────────────────────────────────────────────── */
+  function renderLegend() {
+    var items = [
+      ["Capital stack / leverage", SLATE_L, true], ["Tax credit equity", RED, true],
+      ["QEI", "#E9ECF4", false], ["QLICI to project", RED, false], ["Direct to QALICB", GOOD, false]
+    ];
+    document.getElementById("legend").innerHTML = items.map(function (it) {
+      return '<span><svg width="26" height="6"><line x1="0" y1="3" x2="26" y2="3" stroke="' + it[1] + '" stroke-width="2.5"' +
+        (it[2] ? ' stroke-dasharray="5 4"' : '') + '/></svg>' + it[0] + '</span>';
+    }).join("");
+  }
+
+  /* ── full render ─────────────────────────────────────────── */
+  function renderAll() {
+    var t = totals();
+    renderHeader(t);
+    renderSidebar(t);
+    renderBoxes(t);
+    renderWires(t);
+  }
+
+  /* ── drag handling ───────────────────────────────────────── */
+  var drag = null;
+  document.getElementById("boxes").addEventListener("pointerdown", function (e) {
+    var box = e.target.closest(".im-box");
+    if (!box || e.target.closest("input,button,.im-edit")) return;
+    var id = box.getAttribute("data-pos-id");
+    var p = state.positions[id];
+    drag = { id: id, el: box, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y };
+    box.setPointerCapture(e.pointerId);
+  });
+  document.getElementById("boxes").addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var x = Math.max(0, drag.ox + e.clientX - drag.sx);
+    var y = Math.max(0, drag.oy + e.clientY - drag.sy);
+    state.positions[drag.id] = { x: x, y: y };
+    drag.el.style.left = x + "px";
+    drag.el.style.top = y + "px";
+    renderWires(totals());
+  });
+  document.getElementById("boxes").addEventListener("pointerup", function () { drag = null; });
+  document.getElementById("boxes").addEventListener("pointercancel", function () { drag = null; });
+
+  /* ── inline edit on canvas boxes ─────────────────────────── */
+  document.getElementById("boxes").addEventListener("click", function (e) {
+    var span = e.target.closest(".im-edit");
+    if (!span || span.dataset.editing) return;
+    var key = span.getAttribute("data-edit");
+    var raw = span.getAttribute("data-raw") || "0";
+    var inp = document.createElement("input");
+    inp.className = "edit-inp";
+    inp.value = raw;
+    inp.style.fontSize = span.style.fontSize;
+    inp.style.fontWeight = "700";
+    span.dataset.editing = "1";
+    span.replaceWith(inp);
+    inp.focus(); inp.select();
+    var done = false;
+    function commit(apply) {
+      if (done) return; done = true;
+      if (apply) {
+        var v = parseMoney(inp.value);
+        if (key === "fund-lev") updCde({ leverageOverride: v });
+        else if (key === "fund-qei") updCde({ qei: v });
+        else if (key.indexOf("src-lev:") === 0) updSrc(key.slice(8), { toLeverage: v });
+        else if (key.indexOf("src-dir:") === 0) updSrc(key.slice(8), { toDirect: v });
+        else renderAll();
+      } else renderAll();
+    }
+    inp.addEventListener("blur", function () { commit(true); });
+    inp.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") commit(true);
+      if (ev.key === "Escape") commit(false);
+    });
+    inp.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
+  });
+
+  /* ── delegated button actions ────────────────────────────── */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "add-source") addSource();
+    else if (action === "remove-source") removeSource(btn.getAttribute("data-id"));
+    else if (action === "redirect-excess") redirectExcess();
+    else if (action === "pull-shortfall") pullBackShortfall();
+    else if (action === "reset-leverage") updCde({ leverageOverride: null });
+    else if (action === "reset-layout") { state.positions = defaultLayout(state.sources); renderAll(); }
+    else if (action === "cta") window.open(CTA_URL, "_blank", "noopener");
+    else if (action === "dismiss-cta") document.getElementById("cta-float").style.display = "none";
+  });
+
+  renderLegend();
+  renderAll();
+})();
+</script>
+</body>
+</html>
