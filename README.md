@@ -1,3 +1,28 @@
+# Basement Command Center
+
+A self-contained smart-basement dashboard (`basement-command-center.html`) built for a
+wall-mounted TV next to a golf simulator. No build step, no frameworks — open the file in
+any browser.
+
+**What it does:**
+- Big clock/date header plus live weather (via the free Open-Meteo API, no API key needed —
+  just set your city in Settings)
+- **Scene buttons** (Movie Night, Game Day, Golf Practice, Party Mode, Poker Night, All Off)
+  that fire a configurable webhook URL per scene — point them at a Home Assistant automation
+  webhook, an IFTTT Maker webhook, or any local-network endpoint to actually dim lights,
+  switch inputs, etc. Buttons work as visual-only toggles if no webhook is set.
+- **Golf simulator panel**: editable course rotation, a round/score log (best score, rounds
+  played, last course), stored locally
+- **Basement to-do list** for the recurring chores (restock balls, clean the screen, etc.)
+- Settings modal to configure room name, city, courses, and webhook URLs — with JSON
+  export/import for backup
+
+Everything persists in the browser's `localStorage`, so it's per-device/per-browser. Open
+`basement-command-center.html` on the basement TV's browser (or a Fire TV/Chromecast with a
+browser app, a wall tablet, or a Raspberry Pi kiosk) and leave it running.
+
+---
+
 # NMTC Structure Studio — Free Version
 
 A free, embeddable version of the Impact Marketplace NMTC Structure Studio, built as a
